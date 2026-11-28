@@ -2242,6 +2242,39 @@
         }
       }
     },
+    "/api/v1/identity/groups/locked": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/identity/groups/mine": {
       "get": {
         "tags": [
@@ -8334,6 +8367,376 @@
         }
       }
     },
+    "/api/v1/data-filters": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "entitySet",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "layer",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DataFilterLayer"
+            }
+          },
+          {
+            "name": "layerKey",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataFilterDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Data"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDataFilterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataFilterDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/preview": {
+      "post": {
+        "tags": [
+          "Data"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewDataFilterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataFilterPreviewDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/overview": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataFilterOverviewDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/{id}": {
+      "delete": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/sets": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/fields/{entitySet}": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "entitySet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataFilterFieldDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/links": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataFilterLinkDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Data"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDataFilterLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataFilterLinkDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/links/{id}": {
+      "delete": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/search": {
       "get": {
         "tags": [
@@ -10449,6 +10852,45 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReportQueryResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/table": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportTableRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportTableResult"
                 }
               }
             }
@@ -16719,7 +17161,8 @@
       "BucketView": {
         "required": [
           "label",
-          "bucket"
+          "bucket",
+          "noSplit"
         ],
         "type": "object",
         "properties": {
@@ -16740,6 +17183,20 @@
               "null",
               "string"
             ]
+          },
+          "splitBy": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ReportGroupBy"
+              }
+            ]
+          },
+          "noSplit": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -16822,7 +17279,8 @@
           "Scatter",
           "Radar",
           "Treemap",
-          "Heatmap"
+          "Heatmap",
+          "Chips"
         ]
       },
       "ChatAttachmentDto": {
@@ -18277,6 +18735,202 @@
           }
         }
       },
+      "DataFilterDto": {
+        "required": [
+          "id",
+          "entitySet",
+          "layer",
+          "layerKey",
+          "query",
+          "appliesToDetails",
+          "valid",
+          "problem"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entitySet": {
+            "type": "string"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/DataFilterLayer"
+          },
+          "layerKey": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "query": {
+            "type": "string"
+          },
+          "appliesToDetails": {
+            "type": "boolean"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "problem": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "DataFilterFieldDto": {
+        "required": [
+          "name",
+          "type",
+          "nullable",
+          "flags",
+          "options",
+          "protected"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/QueryFieldType"
+          },
+          "nullable": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/QueryOption"
+            }
+          },
+          "protected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DataFilterLayer": {
+        "enum": [
+          "System",
+          "Tenant",
+          "Group",
+          "Role"
+        ]
+      },
+      "DataFilterLinkDto": {
+        "required": [
+          "id",
+          "entitySet",
+          "property",
+          "targetSet"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entitySet": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "targetSet": {
+            "type": "string"
+          }
+        }
+      },
+      "DataFilterOverviewDto": {
+        "required": [
+          "layer",
+          "tenantName",
+          "sets"
+        ],
+        "type": "object",
+        "properties": {
+          "layer": {
+            "$ref": "#/components/schemas/DataFilterLayer"
+          },
+          "tenantName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataFilterSetStateDto"
+            }
+          }
+        }
+      },
+      "DataFilterPreviewDto": {
+        "required": [
+          "passing",
+          "total",
+          "timedOut"
+        ],
+        "type": "object",
+        "properties": {
+          "passing": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "timedOut": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DataFilterSetStateDto": {
+        "required": [
+          "entitySet",
+          "layerFilters",
+          "linked"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "layerFilters": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "linked": {
+            "type": "boolean"
+          }
+        }
+      },
       "DataTransferJobDto": {
         "required": [
           "id",
@@ -19711,7 +20365,8 @@
           "description",
           "memberIds",
           "roleIds",
-          "isDefault"
+          "isDefault",
+          "locked"
         ],
         "type": "object",
         "properties": {
@@ -19766,6 +20421,10 @@
             }
           },
           "isDefault": {
+            "type": "boolean",
+            "default": false
+          },
+          "locked": {
             "type": "boolean",
             "default": false
           }
@@ -20974,6 +21633,12 @@
               "null",
               "string"
             ]
+          },
+          "entitySet": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -21378,7 +22043,9 @@
           "Integer",
           "Compact",
           "Currency",
-          "Percent"
+          "Percent",
+          "Decimal",
+          null
         ]
       },
       "OutgoingMailDto": {
@@ -21900,6 +22567,33 @@
           }
         }
       },
+      "PreviewDataFilterRequest": {
+        "required": [
+          "entitySet",
+          "layer",
+          "layerKey",
+          "query"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/DataFilterLayer"
+          },
+          "layerKey": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "query": {
+            "type": "string"
+          }
+        }
+      },
       "PrincipalType": {
         "enum": [
           "User",
@@ -22116,6 +22810,32 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "QueryFieldType": {
+        "enum": [
+          "Text",
+          "Number",
+          "Boolean",
+          "Date",
+          "DateTime",
+          "Enum",
+          "Guid"
+        ]
+      },
+      "QueryOption": {
+        "required": [
+          "value",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
           }
         }
       },
@@ -22460,7 +23180,8 @@
       },
       "ReportAggregate": {
         "required": [
-          "function"
+          "function",
+          "emptyAsZero"
         ],
         "type": "object",
         "properties": {
@@ -22474,6 +23195,26 @@
             ]
           },
           "label": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "emptyAsZero": {
+            "type": "boolean",
+            "default": false
+          },
+          "format": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NumberFormat"
+              }
+            ]
+          },
+          "unit": {
             "type": [
               "null",
               "string"
@@ -22541,6 +23282,18 @@
                 "$ref": "#/components/schemas/ReportDateRange"
               }
             ]
+          },
+          "dateFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "facetFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "refreshSeconds": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -22718,6 +23471,12 @@
           },
           "operator": {
             "$ref": "#/components/schemas/FacetOperator"
+          },
+          "field": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -23124,6 +23883,12 @@
           "computed": {
             "type": "boolean",
             "default": false
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -23279,6 +24044,176 @@
               "string"
             ],
             "format": "date-time"
+          }
+        }
+      },
+      "ReportTableJoin": {
+        "required": [
+          "entitySet",
+          "filter",
+          "aggregates"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "filter": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "aggregates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportAggregate"
+            }
+          }
+        }
+      },
+      "ReportTableRequest": {
+        "required": [
+          "entitySet",
+          "filter",
+          "groupFields",
+          "aggregates",
+          "skip",
+          "top"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "filter": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "groupFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aggregates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportAggregate"
+            }
+          },
+          "joins": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ReportTableJoin"
+            }
+          },
+          "orderBy": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ReportTableSort"
+            }
+          },
+          "skip": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
+          },
+          "top": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 50
+          }
+        }
+      },
+      "ReportTableResult": {
+        "required": [
+          "rows",
+          "more",
+          "elapsedMilliseconds"
+        ],
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportTableRow"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "elapsedMilliseconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "ReportTableRow": {
+        "required": [
+          "keys",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportKey"
+            }
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "type": [
+                "null",
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          }
+        }
+      },
+      "ReportTableSort": {
+        "required": [
+          "column",
+          "descending"
+        ],
+        "type": "object",
+        "properties": {
+          "column": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "descending": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -23854,6 +24789,57 @@
           "Delivered",
           "Cancelled"
         ]
+      },
+      "SaveDataFilterLinkRequest": {
+        "required": [
+          "entitySet",
+          "property",
+          "targetSet"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "targetSet": {
+            "type": "string"
+          }
+        }
+      },
+      "SaveDataFilterRequest": {
+        "required": [
+          "entitySet",
+          "layer",
+          "layerKey",
+          "query",
+          "appliesToDetails"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/DataFilterLayer"
+          },
+          "layerKey": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "query": {
+            "type": "string"
+          },
+          "appliesToDetails": {
+            "type": "boolean",
+            "default": true
+          }
+        }
       },
       "SaveExportScheduleRequest": {
         "required": [
@@ -26034,6 +27020,21 @@
           }
         }
       },
+      "ValueIcon": {
+        "required": [
+          "value",
+          "icon"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          }
+        }
+      },
       "WebhookDeliveryDto": {
         "required": [
           "id",
@@ -26274,6 +27275,24 @@
           }
         }
       },
+      "WidgetJoin": {
+        "required": [
+          "entitySet",
+          "aggregates"
+        ],
+        "type": "object",
+        "properties": {
+          "entitySet": {
+            "type": "string"
+          },
+          "aggregates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportAggregate"
+            }
+          }
+        }
+      },
       "WidgetOptions": {
         "type": "object",
         "properties": {
@@ -26360,6 +27379,27 @@
               "null",
               "string"
             ]
+          },
+          "valueIcons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValueIcon"
+            }
+          },
+          "hiddenColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "columnOrder": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -26419,6 +27459,9 @@
               "string"
             ]
           },
+          "requireDate": {
+            "type": "boolean"
+          },
           "sortBy": {
             "$ref": "#/components/schemas/ReportSortBy"
           },
@@ -26445,6 +27488,18 @@
               "null",
               "string"
             ]
+          },
+          "groupFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "joins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidgetJoin"
+            }
           }
         }
       },
@@ -26457,7 +27512,8 @@
           "Pivot",
           "Markdown",
           "Image",
-          "Embed"
+          "Embed",
+          "GroupedTable"
         ]
       },
       "WorkflowStatesRequest": {

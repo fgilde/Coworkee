@@ -2362,6 +2362,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/groups/locked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string[];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/groups/mine": {
         parameters: {
             query?: never;
@@ -9033,6 +9077,432 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/data-filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    entitySet?: string;
+                    layer?: components["schemas"]["DataFilterLayer"];
+                    layerKey?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveDataFilterRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PreviewDataFilterRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterPreviewDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterOverviewDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string[];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/fields/{entitySet}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entitySet: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterFieldDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterLinkDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveDataFilterLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterLinkDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/links/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/search": {
         parameters: {
             query?: never;
@@ -11421,6 +11891,54 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["ReportQueryResult"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReportTableRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReportTableResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -16857,6 +17375,9 @@ export interface components {
             field?: null | string;
             bucket: components["schemas"]["DateBucket"];
             dateField?: null | string;
+            splitBy?: null | components["schemas"]["ReportGroupBy"];
+            /** @default false */
+            noSplit: boolean;
         };
         CatalogStatisticsDto: {
             /** Format: int32 */
@@ -16875,7 +17396,7 @@ export interface components {
             newPassword: string;
         };
         /** @enum {unknown} */
-        ChartKind: "Bar" | "HorizontalBar" | "StackedBar" | "Line" | "Area" | "Pie" | "Donut" | "Scatter" | "Radar" | "Treemap" | "Heatmap";
+        ChartKind: "Bar" | "HorizontalBar" | "StackedBar" | "Line" | "Area" | "Pie" | "Donut" | "Scatter" | "Radar" | "Treemap" | "Heatmap" | "Chips";
         ChatAttachmentDto: {
             /** Format: uuid */
             id: string;
@@ -17212,6 +17733,53 @@ export interface components {
             rows?: null | number | string;
             /** Format: int32 */
             total?: null | number | string;
+        };
+        DataFilterDto: {
+            /** Format: uuid */
+            id: string;
+            entitySet: string;
+            layer: components["schemas"]["DataFilterLayer"];
+            /** Format: uuid */
+            layerKey: null | string;
+            query: string;
+            appliesToDetails: boolean;
+            valid: boolean;
+            problem: null | string;
+        };
+        DataFilterFieldDto: {
+            name: string;
+            type: components["schemas"]["QueryFieldType"];
+            nullable: boolean;
+            flags: boolean;
+            options: null | components["schemas"]["QueryOption"][];
+            protected: boolean;
+        };
+        /** @enum {unknown} */
+        DataFilterLayer: "System" | "Tenant" | "Group" | "Role";
+        DataFilterLinkDto: {
+            /** Format: uuid */
+            id: string;
+            entitySet: string;
+            property: string;
+            targetSet: string;
+        };
+        DataFilterOverviewDto: {
+            layer: components["schemas"]["DataFilterLayer"];
+            tenantName: null | string;
+            sets: components["schemas"]["DataFilterSetStateDto"][];
+        };
+        DataFilterPreviewDto: {
+            /** Format: int64 */
+            passing: null | number | string;
+            /** Format: int64 */
+            total: null | number | string;
+            timedOut: boolean;
+        };
+        DataFilterSetStateDto: {
+            entitySet: string;
+            /** Format: int32 */
+            layerFilters: number | string;
+            linked: boolean;
         };
         DataTransferJobDto: {
             /** Format: uuid */
@@ -17569,6 +18137,8 @@ export interface components {
             ownerIds?: null | string[];
             /** @default false */
             isDefault: boolean;
+            /** @default false */
+            locked: boolean;
         };
         GroupNodeDto: {
             /** Format: uuid */
@@ -17850,6 +18420,7 @@ export interface components {
             aggregates: components["schemas"]["ReportAggregate"][];
             format?: null | components["schemas"]["NumberFormat"];
             filter?: null | string;
+            entitySet?: null | string;
         };
         MissingTextsRequest: {
             keys: string[];
@@ -17947,7 +18518,7 @@ export interface components {
         /** @enum {unknown} */
         NotificationSeverity: "Normal" | "Info" | "Success" | "Warning" | "Error";
         /** @enum {unknown} */
-        NumberFormat: "Number" | "Integer" | "Compact" | "Currency" | "Percent";
+        NumberFormat: "Number" | "Integer" | "Compact" | "Currency" | "Percent" | "Decimal" | null;
         OutgoingMailDto: {
             /** Format: uuid */
             id: string;
@@ -18066,6 +18637,13 @@ export interface components {
             replyToId?: null | string;
             attachmentIds?: null | string[];
         };
+        PreviewDataFilterRequest: {
+            entitySet: string;
+            layer: components["schemas"]["DataFilterLayer"];
+            /** Format: uuid */
+            layerKey: null | string;
+            query: string;
+        };
         /** @enum {unknown} */
         PrincipalType: "User" | "Group";
         ProductDto: {
@@ -18118,6 +18696,12 @@ export interface components {
             p256dh: string;
             auth: string;
             device?: null | string;
+        };
+        /** @enum {unknown} */
+        QueryFieldType: "Text" | "Number" | "Boolean" | "Date" | "DateTime" | "Enum" | "Guid";
+        QueryOption: {
+            value: string;
+            label: string;
         };
         RateRequest: {
             /** Format: int32 */
@@ -18199,6 +18783,10 @@ export interface components {
             function: components["schemas"]["AggregateFunction"];
             field?: null | string;
             label?: null | string;
+            /** @default false */
+            emptyAsZero: boolean;
+            format?: null | components["schemas"]["NumberFormat"];
+            unit?: null | string;
         };
         ReportAiStatusDto: {
             available: boolean;
@@ -18214,6 +18802,8 @@ export interface components {
             widgets?: components["schemas"]["ReportWidget"][];
             filters?: components["schemas"]["ReportFilterValue"][];
             dateRange?: null | components["schemas"]["ReportDateRange"];
+            dateFields?: string[];
+            facetFields?: string[];
             /** Format: int32 */
             refreshSeconds?: number | string;
         };
@@ -18252,6 +18842,7 @@ export interface components {
             label: string;
             oData: string;
             operator: components["schemas"]["FacetOperator"];
+            field?: null | string;
         };
         ReportGroupBy: {
             field: string;
@@ -18349,6 +18940,7 @@ export interface components {
             topic?: null | string;
             /** @default false */
             computed: boolean;
+            currency?: null | string;
         };
         ReportSubscriptionDto: {
             /** Format: uuid */
@@ -18384,6 +18976,45 @@ export interface components {
             entitySets: string[];
             /** Format: date-time */
             modifiedAt: null | string;
+        };
+        ReportTableJoin: {
+            entitySet: string;
+            filter: null | string;
+            aggregates: components["schemas"]["ReportAggregate"][];
+        };
+        ReportTableRequest: {
+            entitySet: string;
+            filter: null | string;
+            groupFields: string[];
+            aggregates: components["schemas"]["ReportAggregate"][];
+            joins?: null | components["schemas"]["ReportTableJoin"][];
+            orderBy?: null | components["schemas"]["ReportTableSort"][];
+            /**
+             * Format: int32
+             * @default 0
+             */
+            skip: number | string;
+            /**
+             * Format: int32
+             * @default 50
+             */
+            top: number | string;
+        };
+        ReportTableResult: {
+            rows: components["schemas"]["ReportTableRow"][];
+            more: boolean;
+            /** Format: int64 */
+            elapsedMilliseconds: number | string;
+        };
+        ReportTableRow: {
+            keys: components["schemas"]["ReportKey"][];
+            values: (null | number | string)[];
+        };
+        ReportTableSort: {
+            /** Format: int32 */
+            column: number | string;
+            /** @default false */
+            descending: boolean;
         };
         /** @enum {unknown} */
         ReportVisibility: "Private" | "Roles" | "Organisation" | "Groups";
@@ -18524,6 +19155,20 @@ export interface components {
         SalesOrderOptions: string;
         /** @enum {unknown} */
         SalesOrderStatus: "Open" | "Confirmed" | "Shipped" | "Delivered" | "Cancelled";
+        SaveDataFilterLinkRequest: {
+            entitySet: string;
+            property: string;
+            targetSet: string;
+        };
+        SaveDataFilterRequest: {
+            entitySet: string;
+            layer: components["schemas"]["DataFilterLayer"];
+            /** Format: uuid */
+            layerKey: null | string;
+            query: string;
+            /** @default true */
+            appliesToDetails: boolean;
+        };
         SaveExportScheduleRequest: {
             entitySet: string;
             name: string;
@@ -19034,6 +19679,10 @@ export interface components {
             maxSessions: null | number | string;
             sessions: components["schemas"]["UserSessionDto"][];
         };
+        ValueIcon: {
+            value: string;
+            icon: string;
+        };
         WebhookDeliveryDto: {
             /** Format: uuid */
             id: string;
@@ -19094,6 +19743,10 @@ export interface components {
             /** Format: date-time */
             previousSecretUntil?: null | string;
         };
+        WidgetJoin: {
+            entitySet: string;
+            aggregates: components["schemas"]["ReportAggregate"][];
+        };
         WidgetOptions: {
             chart?: components["schemas"]["ChartKind"];
             format?: components["schemas"]["NumberFormat"];
@@ -19115,6 +19768,9 @@ export interface components {
             thresholds?: components["schemas"]["ThresholdStop"][];
             colorBarsByThreshold?: boolean;
             thresholdColumn?: null | string;
+            valueIcons?: components["schemas"]["ValueIcon"][];
+            hiddenColumns?: string[];
+            columnOrder?: null | string[];
         };
         WidgetQuery: {
             entitySet?: string;
@@ -19125,15 +19781,18 @@ export interface components {
             splitBy?: null | components["schemas"]["ReportGroupBy"];
             aggregates?: components["schemas"]["ReportAggregate"][];
             dateField?: null | string;
+            requireDate?: boolean;
             sortBy?: components["schemas"]["ReportSortBy"];
             descending?: boolean;
             /** Format: int32 */
             top?: null | number | string;
             columns?: string[];
             orderBy?: null | string;
+            groupFields?: string[];
+            joins?: components["schemas"]["WidgetJoin"][];
         };
         /** @enum {unknown} */
-        WidgetType: "Kpi" | "Chart" | "Table" | "DataTable" | "Pivot" | "Markdown" | "Image" | "Embed";
+        WidgetType: "Kpi" | "Chart" | "Table" | "DataTable" | "Pivot" | "Markdown" | "Image" | "Embed" | "GroupedTable";
         WorkflowStatesRequest: {
             ids: string[];
         };

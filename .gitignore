@@ -250,3 +250,6 @@ sdk/typescript/node_modules/
 sdk/typescript/dist/
 
 .coworkee/
+
+# staging of the n8n workflows the app host imports (Nextended.Aspire.Hosting.N8n)
+src/infra/

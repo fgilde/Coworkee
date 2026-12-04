@@ -1,0 +1,176 @@
+{
+  "id": "myappNewProducts",
+  "name": "MyApp: describe new products",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "myapp-products",
+        "responseMode": "onReceived",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e51",
+      "name": "App event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "0b7f5c2a-9d14-4e8b-a6c3-2f1e0d9c8b71"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Standard Webhooks signature of the app: HMAC-SHA256 over \"{id}.{timestamp}.{body}\" with the endpoint's secret\nconst crypto = require('crypto');\nconst secret = $env.APP_WEBHOOK_SECRET;\nconst headers = $input.first().json.headers;\nconst body = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\nconst key = secret.startsWith('whsec_') ? Buffer.from(secret.slice(6), 'base64') : Buffer.from(secret, 'utf8');\nconst expected = 'v1,' + crypto.createHmac('sha256', key).update(`${headers['webhook-id']}.${headers['webhook-timestamp']}.${body}`).digest('base64');\nif (!(headers['webhook-signature'] || '').split(' ').includes(expected)) {\n  throw new Error('Invalid signature: the event did not come from the app');\n}\n\nif (Math.abs(Date.now() / 1000 - Number(headers['webhook-timestamp'])) > 300) {\n  throw new Error('The event is older than five minutes');\n}\n\nconst event = JSON.parse(body);\n// only products without a description go on\nif (event.type !== 'products.created' || !event.data || event.data.description) {\n  return [];\n}\n\nreturn [{ json: event.data }];\n"
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e52",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// a sentence from the local model when the app host runs Ollama, else a plain one\nconst product = $input.first().json;\nlet description = `${product.name}: new in ${$env.APP_NAME}, described by n8n.`;\nif ($env.APP_OLLAMA_URL) {\n  try {\n    const answer = await this.helpers.httpRequest({\n      method: 'POST',\n      url: `${$env.APP_OLLAMA_URL}/api/generate`,\n      json: true,\n      timeout: 120000,\n      body: {\n        model: $env.APP_OLLAMA_MODEL || 'llama3.2',\n        stream: false,\n        prompt: `Write one friendly sentence of at most 30 words that describes the product \"${product.name}\" for a shop. Answer with the sentence only.`,\n      },\n    });\n    // small models like to wrap the sentence in quotes\n    description = (answer.response || '').trim().replace(/^[\"'“„]+|[\"'“”]+$/g, '').trim() || description;\n  } catch (error) {\n    // the model may still be loading: the plain sentence does\n  }\n}\n\nreturn [{ json: { id: product.id, description: description.slice(0, 2000) } }];\n"
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e53",
+      "name": "Write a description",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.APP_API_URL }}/api/v1/products/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e55",
+      "name": "Read the product now",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "coworkeeapi00001",
+          "name": "MyApp API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// the product as it is now (the model may have taken a while): written back with the new description only, unless someone wrote one meanwhile\nconst product = $input.first().json;\nconst { id, description } = $('Write a description').first().json;\nif (product.description) {\n  return [];\n}\n\nreturn [{\n  json: {\n    id,\n    request: {\n      name: product.name,\n      barcode: product.barcode,\n      description,\n      imageDataUrl: product.imageDataUrl,\n      rate: product.rate,\n      brandId: product.brandId,\n    },\n  },\n}];\n"
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e56",
+      "name": "Only if still empty",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $env.APP_API_URL }}/api/v1/products/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {}
+      },
+      "id": "6f0d2a1e-3c4b-4d5e-8f60-0a1b2c3d4e54",
+      "name": "Save it in the app",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "coworkeeapi00001",
+          "name": "MyApp API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "App event": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Write a description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write a description": {
+      "main": [
+        [
+          {
+            "node": "Read the product now",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the product now": {
+      "main": [
+        [
+          {
+            "node": "Only if still empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only if still empty": {
+      "main": [
+        [
+          {
+            "node": "Save it in the app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

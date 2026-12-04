@@ -29,6 +29,19 @@ public sealed class AppHostTests
     }
 
     [Fact]
+    public async Task N8n_runs_with_ollama_for_its_product_workflow_and_midway_next_to_it()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var appHost = await DistributedApplicationTestingBuilder.CreateAsync<Projects.MyApp_AppHost>([$"--{CoworkeeAppExtensions.EphemeralSetting}=true"], ct);
+
+        var names = appHost.Resources.Select(r => r.Name).ToList();
+        names.ShouldContain(CoworkeeTools.N8n);
+        names.ShouldContain(CoworkeeTools.Ollama);
+        names.ShouldContain(CoworkeeTools.Midway);
+        File.Exists(Path.Combine(appHost.AppHostDirectory, "n8n", "describe-products.json")).ShouldBeTrue();
+    }
+
+    [Fact]
     public async Task Web_airworks_and_auth_start_and_serve()
     {
         var ct = TestContext.Current.CancellationToken;

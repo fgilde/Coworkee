@@ -1,0 +1,118 @@
+{
+  "id": "myappLargeOrders",
+  "name": "MyApp: flag large orders",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "myapp-large-orders",
+        "responseMode": "onReceived",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "3c1e9a52-6b7d-4f80-9a1b-2c3d4e5f6a71",
+      "name": "Order created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "8d2c4b6a-1e3f-4a5b-9c7d-0e1f2a3b4c51"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Standard Webhooks signature of the app: HMAC-SHA256 over \"{id}.{timestamp}.{body}\" with the endpoint's secret\nconst crypto = require('crypto');\nconst secret = $env.APP_WEBHOOK_SECRET;\nconst headers = $input.first().json.headers;\nconst body = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\nconst key = secret.startsWith('whsec_') ? Buffer.from(secret.slice(6), 'base64') : Buffer.from(secret, 'utf8');\nconst expected = 'v1,' + crypto.createHmac('sha256', key).update(`${headers['webhook-id']}.${headers['webhook-timestamp']}.${body}`).digest('base64');\nif (!(headers['webhook-signature'] || '').split(' ').includes(expected)) {\n  throw new Error('Invalid signature: the event did not come from the app');\n}\n\nif (Math.abs(Date.now() / 1000 - Number(headers['webhook-timestamp'])) > 300) {\n  throw new Error('The event is older than five minutes');\n}\n\nconst event = JSON.parse(body);\nreturn [{ json: { type: event.type, order: event.data } }];\n"
+      },
+      "id": "3c1e9a52-6b7d-4f80-9a1b-2c3d4e5f6a72",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// orders from 10,000 on go on; the rest ends here\nconst threshold = 10000;\nconst { type, order } = $input.first().json;\nif (type !== 'sales_orders.created' || !order || Number(order.total) < threshold) {\n  return [];\n}\n\nconst total = Number(order.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });\nreturn [{\n  json: {\n    // the app's notifications: everyone of the tenant, in his language ({0} and {1} are filled in for each reader)\n    request: {\n      recipients: { allMatching: true },\n      title: 'Large order {0}',\n      body: 'Order {0} ({1}) over {2} came in; n8n flagged it for a look.',\n      arguments: [order.number, order.region, total],\n      link: '/sales/orders',\n      severity: 'Warning',\n    },\n  },\n}];\n"
+      },
+      "id": "3c1e9a52-6b7d-4f80-9a1b-2c3d4e5f6a73",
+      "name": "Only large orders",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.APP_API_URL }}/api/v1/notifications/send",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {}
+      },
+      "id": "3c1e9a52-6b7d-4f80-9a1b-2c3d4e5f6a74",
+      "name": "Notify the team in the app",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "coworkeeapi00001",
+          "name": "MyApp API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Order created": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Only large orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only large orders": {
+      "main": [
+        [
+          {
+            "node": "Notify the team in the app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

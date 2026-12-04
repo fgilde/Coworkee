@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.0">
+<Project Sdk="Aspire.AppHost.Sdk/17.0.1">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <SuppressAspireAppHostSdkObsoleteWarning>true</SuppressAspireAppHostSdkObsoleteWarning>
@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <CoworkeePackage Include="Coworkee.Aspire" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Ollama" />
     <ProjectReference Include="..\MyApp.Migrations\MyApp.Migrations.csproj" />
     <!-- the development users, so Keycloak and other resources get the same credentials as the seed -->
     <Compile Include="..\MyApp.Migrations\DemoUsers.cs" Link="DemoUsers.cs" />

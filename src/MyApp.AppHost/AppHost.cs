@@ -1,10 +1,14 @@
 using Coworkee.Aspire.Settings;
 using MyApp.Migrations;
 using Nextended.Aspire.Hosting.AspireUI;
+using Nextended.Aspire.Hosting.N8n.Builders;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 var administrator = DemoUsers.All.First(u => u.IsAdmin);
+
+// the local model n8n writes product descriptions with: small, so it runs next to the app on a laptop
+const string ollamaModel = "llama3.2:1b";
 
 var app = builder.AddCoworkeeApp("myapp", options =>
 {
@@ -19,6 +23,20 @@ var app = builder.AddCoworkeeApp("myapp", options =>
     options.UseGrafana();
     options.UseWebDataStudio();
 
+    // n8n for integrations with other systems; administrators of the system tenant sign in once at the auth server and work as its owner (LOGIN.md).
+    // Its workflows (n8n/*.json): new products without a description get one from the local model (Ollama below), written back through the API;
+    // every new sales order arrives signed, and orders from 10,000 on notify the team in the app.
+    options.UseN8n(n8n => n8n.WithWorkflowsFromDirectory(Path.Combine(builder.AppHostDirectory, "n8n")).WithEnvironment("APP_OLLAMA_MODEL", ollamaModel));
+    options.SendWebhooksToN8n("myapp-products", "products.created");
+    options.SendWebhooksToN8n("myapp-large-orders", "sales_orders.created");
+    // what n8n's service user may do: read the products it hears of and write their description, hear of the orders (the webhook carries what it may
+    // read) and notify the users of the system organisation
+    options.WithN8nPermissions("Catalog.Products.View", "Catalog.Products.Edit", "SalesOrders.View", "Identity.Users.View");
+
+    // Midway, the debugging proxy: administrators of the system tenant sign in at the auth server; the setting "Route outgoing requests through Midway"
+    // sends the services' outgoing calls through it (off by default), and the webhook dialog offers its capture listener as a test target
+    options.UseMidway();
+
     // the same users and passwords as the app's seed (LOGIN.md)
     options.UseKeycloak(keycloak => keycloak.Users.AddRange(DemoUsers.All.Select(u => new KeycloakUser(u.Email, u.FirstName, u.LastName ?? "MyApp") { Password = u.Password, Roles = u.IsAdmin ? ["Administrator", .. u.Roles ?? []] : u.Roles ?? [] })));
 
@@ -30,6 +48,12 @@ var app = builder.AddCoworkeeApp("myapp", options =>
     options.UseLibreTranslate(languages);
     options.Configure("auth", s => OfferLanguages(s, languages)).Configure("api", s => OfferLanguages(s, languages));
 }).AddProjects();
+
+// Ollama next to the app for the n8n workflow describe-products.json (n8n gets its address and a credential by itself)
+if (app.Deploys(CoworkeeTools.Ollama))
+{
+    builder.AddOllama("ollama").WithDataVolume(builder.ExecutionContext.IsPublishMode ? "myapp-ollama-data" : null).AddModel(ollamaModel);
+}
 
 // the apps and stacks hosted with AspireUI show up under Services; the administrator signs in locally or at the auth server (LOGIN.md)
 if (app.Deploys(CoworkeeTools.AspireUI))

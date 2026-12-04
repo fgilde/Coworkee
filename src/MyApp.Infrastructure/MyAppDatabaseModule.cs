@@ -1,3 +1,4 @@
+using Coworkee.Alerts;
 using Coworkee.Auditing;
 using Coworkee.Auditing.History;
 using Coworkee.AuthServer;
@@ -7,6 +8,7 @@ using Coworkee.Localization.Resources;
 using Coworkee.Mailing;
 using Coworkee.Notifications;
 using Coworkee.Theming;
+using Coworkee.Webhooks;
 using Microsoft.Extensions.DependencyInjection;
 using MyApp.Catalog.Domain;
 using MyApp.Catalog.Features.Brands.Commands.AddEdit;
@@ -19,13 +21,18 @@ using MyApp.Sales.Features.Orders;
 namespace MyApp.Infrastructure;
 
 [DependsOn(typeof(MyAppInfrastructureModule), typeof(CoworkeeAuthStoreModule), typeof(CoworkeeMailingModule), typeof(CoworkeeAuditingModule), typeof(CoworkeeThemingModule),
-    typeof(CoworkeeNotificationsModule), typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule), typeof(Coworkee.Backup.CoworkeeBackupModule), typeof(Coworkee.Chat.CoworkeeChatModule), typeof(Coworkee.Reporting.CoworkeeReportingModule), typeof(Coworkee.Ai.CoworkeeAiModule), typeof(Coworkee.Features.CoworkeeFeaturesModule), typeof(Coworkee.Files.CoworkeeFilesModule), typeof(Coworkee.Social.CoworkeeSocialModule), typeof(Coworkee.Workflows.CoworkeeWorkflowsModule), typeof(Coworkee.Webhooks.CoworkeeWebhooksModule), typeof(Coworkee.Retention.CoworkeeRetentionModule), typeof(MyApp.Catalog.MyAppCatalogModule),
+    typeof(CoworkeeNotificationsModule), typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule), typeof(Coworkee.Backup.CoworkeeBackupModule), typeof(Coworkee.Chat.CoworkeeChatModule), typeof(Coworkee.Reporting.CoworkeeReportingModule), typeof(Coworkee.Ai.CoworkeeAiModule), typeof(Coworkee.Features.CoworkeeFeaturesModule), typeof(Coworkee.Files.CoworkeeFilesModule), typeof(Coworkee.Social.CoworkeeSocialModule), typeof(Coworkee.Workflows.CoworkeeWorkflowsModule), typeof(Coworkee.Webhooks.CoworkeeWebhooksModule), typeof(Coworkee.Alerts.CoworkeeAlertsModule), typeof(Coworkee.Retention.CoworkeeRetentionModule), typeof(MyApp.Catalog.MyAppCatalogModule),
     typeof(MyApp.Documents.MyAppDocumentsModule), typeof(MyApp.Sales.MyAppSalesModule))]
 public sealed class MyAppDatabaseModule : CoworkeeModule
 {
     public override void ConfigureServices(ModuleServiceContext context)
     {
         context.Services.AddSingleton<ILocalizationResourceContributor, MyAppTexts>();
+        // every entity of the app's modules (and every set watched with AddRealtimeWatch) can send webhook events; administrators of the system tenant
+        // tune delivery and network protection under Webhooks > Settings, the values here are the defaults
+        context.Services.AddCoworkeeWebhooks(webhooks => webhooks.AddAllEntities().WithAdminUI());
+        // rules may watch every entity of the app's modules; administrators add them under Monitoring > Alerts
+        context.Services.AddCoworkeeAlerts(alerts => alerts.AddAllEntities());
         AddHistory(context.Services);
     }
 

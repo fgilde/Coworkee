@@ -21567,6 +21567,8 @@ export interface components {
             filters: boolean;
             settings: boolean;
             midwayCaptureUrl?: null | string;
+            /** @default false */
+            allEndpoints: boolean;
         };
         WebhookRequest: {
             url: string;
@@ -21604,6 +21606,9 @@ export interface components {
                 [key: string]: string;
             };
             filterMode: components["schemas"]["WebhookFilterMode"];
+            /** Format: uuid */
+            ownerId: string;
+            owner?: null | string;
         };
         WidgetJoin: {
             entitySet: string;

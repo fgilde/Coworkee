@@ -29805,7 +29805,8 @@
       "WebhookInfoDto": {
         "required": [
           "filters",
-          "settings"
+          "settings",
+          "allEndpoints"
         ],
         "type": "object",
         "properties": {
@@ -29820,6 +29821,10 @@
               "null",
               "string"
             ]
+          },
+          "allEndpoints": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -29904,7 +29909,8 @@
           "disabledAt",
           "createdAt",
           "filters",
-          "filterMode"
+          "filterMode",
+          "ownerId"
         ],
         "type": "object",
         "properties": {
@@ -29964,6 +29970,16 @@
           },
           "filterMode": {
             "$ref": "#/components/schemas/WebhookFilterMode"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

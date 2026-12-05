@@ -33,8 +33,8 @@ var app = builder.AddCoworkeeApp("myapp", options =>
     // read) and notify the users of the system organisation
     options.WithN8nPermissions("Catalog.Products.View", "Catalog.Products.Edit", "SalesOrders.View", "Identity.Users.View");
 
-    // Midway, the debugging proxy: administrators of the system tenant sign in at the auth server; the setting "Route outgoing requests through Midway"
-    // sends the services' outgoing calls through it (off by default), and the webhook dialog offers its capture listener as a test target
+    // Midway, the debugging proxy: administrators of the system tenant sign in at the auth server (Midway's own sign-in); the setting "Route outgoing
+    // requests through Midway" sends the services' outgoing calls through it (off by default), and its capture path /capture/capture takes webhooks
     options.UseMidway();
 
     // the same users and passwords as the app's seed (LOGIN.md)

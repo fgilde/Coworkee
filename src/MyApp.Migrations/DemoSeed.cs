@@ -56,6 +56,7 @@ public static class DemoSeed
     [
         CatalogPermissions.Dashboards.View,
         ChatPermissions.Use,
+        ChatPermissions.CreateGroups,
         ReportPermissions.View,
         WorkflowPermissions.View, WorkflowPermissions.Transition,
         DocumentPermissions.Documents.View, DocumentPermissions.Documents.Create, DocumentPermissions.Documents.Edit, DocumentPermissions.Documents.Delete,

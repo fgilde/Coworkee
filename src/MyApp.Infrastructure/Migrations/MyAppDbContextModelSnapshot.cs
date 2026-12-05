@@ -563,6 +563,9 @@ namespace MyApp.Infrastructure.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)");
 
+                    b.Property<Guid?>("GroupId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsGroup")
                         .HasColumnType("boolean");
 
@@ -581,6 +584,9 @@ namespace MyApp.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("TenantId", "DirectKey")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId", "GroupId")
                         .IsUnique();
 
                     b.ToTable("ChatConversations", "cw");
@@ -3595,8 +3601,10 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.Property<string>("FilterMode")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("NewStateMatches");
 
                     b.Property<string>("Filters")
                         .IsRequired()

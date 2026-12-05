@@ -41,7 +41,9 @@ jobs:
           global-json-file: myapp/global.json
 
       # the client keeps its client entities in SQLite inside the browser: the package links SQLite in natively
+      # inside myapp so global.json picks the SDK the build uses (the runner's default is a newer one)
       - name: wasm-tools workload
+        working-directory: myapp
         run: dotnet workload install wasm-tools
 
       # MyApp.AirWorks builds its client with npm

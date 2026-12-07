@@ -37,6 +37,9 @@ var app = builder.AddCoworkeeApp("myapp", options =>
     // requests through Midway" sends the services' outgoing calls through it (off by default), and its capture path /capture/capture takes webhooks
     options.UseMidway();
 
+    // voice and video calls in the chat: a local LiveKit server (a container here and on Docker Compose, an Azure Container Instance on Azure)
+    options.UseChatCalls();
+
     // the same users and passwords as the app's seed (LOGIN.md)
     options.UseKeycloak(keycloak => keycloak.Users.AddRange(DemoUsers.All.Select(u => new KeycloakUser(u.Email, u.FirstName, u.LastName ?? "MyApp") { Password = u.Password, Roles = u.IsAdmin ? ["Administrator", .. u.Roles ?? []] : u.Roles ?? [] })));
 

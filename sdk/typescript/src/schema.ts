@@ -9039,6 +9039,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/data/sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataTransferSetDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/data/imports": {
         parameters: {
             query?: never;
@@ -20038,6 +20073,13 @@ export interface components {
         };
         /** @enum {unknown} */
         DataTransferKind: "Import" | "Export";
+        DataTransferSetDto: {
+            entitySet: string;
+            system: boolean;
+            canImport: boolean;
+            fields: string[];
+            title?: null | string;
+        };
         /** @enum {unknown} */
         DataTransferStatus: "Draft" | "Queued" | "Running" | "Completed" | "Failed" | "Undone" | "Cancelled";
         /**
@@ -20546,6 +20588,7 @@ export interface components {
             canUndo: boolean;
             keyFields: string[];
             documentExtensions?: null | string[];
+            hint?: null | string;
         };
         JoinChatCallRequest: {
             /** @default false */
@@ -22083,8 +22126,10 @@ export interface components {
             description: null | string;
             kind: components["schemas"]["WebhookEventKind"];
             entitySet?: null | string;
+            setTitle?: null | string;
             action?: null | string;
             watched: boolean;
+            system: boolean;
         };
         /** @enum {unknown} */
         WebhookFilterMode: "NewStateMatches" | "StartsToMatch";

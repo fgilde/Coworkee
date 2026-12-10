@@ -104,7 +104,7 @@ public sealed class CatalogTests(ApiFixture api) : IAsyncLifetime
         var reader = await UserWithPermissionsAsync("reader@acme.test", DocumentPermissions.Documents.View, DocumentPermissions.Documents.Delete);
         (await Admin.GetFromJsonAsync<DocumentTypeDto>($"/api/v1/document-types/{type!.Id}", Ct))!.Name.ShouldBe("Invoice");
         (await Admin.GetAsync($"/api/v1/document-types/{Guid.NewGuid()}", Ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
-        (await uploader.GetAsync($"/api/v1/document-types/{type.Id}", Ct)).StatusCode.ShouldBe(HttpStatusCode.Forbidden, "reading a type needs DocumentTypes.View");
+        (await uploader.GetAsync($"/api/v1/document-types/{type.Id}", Ct)).StatusCode.ShouldBe(HttpStatusCode.OK, "Documents.View implies DocumentTypes.View");
 
         var pdf = "%PDF-1.4 test"u8.ToArray();
         (await UploadAsync(uploader, "private.pdf", pdf, "Mine", false, type!.Id)).StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -112,7 +112,7 @@ public sealed class CatalogTests(ApiFixture api) : IAsyncLifetime
         (await UploadAsync(uploader, "tool.exe", [0x4D, 0x5A], "Tool", true, null)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await UploadAsync(reader, "x.pdf", pdf, "Reader", true, null)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
 
-        (await uploader.GetAsync("/odata/Documents?$expand=DocumentType", Ct)).StatusCode.ShouldBe(HttpStatusCode.Forbidden, "$expand into a set needs that set's View permission");
+        (await uploader.GetAsync("/odata/Documents?$expand=DocumentType", Ct)).StatusCode.ShouldBe(HttpStatusCode.OK, "the implied DocumentTypes.View allows the $expand");
         var own = await ODataAsync<DocumentDto>(uploader, "/odata/Documents?$count=true");
         own.Count.ShouldBe(2);
         var mine = own.Items.Single(d => d.Title == "Mine");

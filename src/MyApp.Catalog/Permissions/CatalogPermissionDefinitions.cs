@@ -12,7 +12,7 @@ internal sealed class CatalogPermissionDefinitions : IPermissionDefinitionContri
             .Add(CatalogPermissions.Brands.Create, "Create brands", CatalogPermissions.Brands.View)
             .Add(CatalogPermissions.Brands.Edit, "Edit brands", CatalogPermissions.Brands.View)
             .Add(CatalogPermissions.Brands.Delete, "Delete brands", CatalogPermissions.Brands.View)
-            .Add(CatalogPermissions.Products.View, "View products")
+            .Add(CatalogPermissions.Products.View, "View products", CatalogPermissions.Brands.View)
             .Add(CatalogPermissions.Products.Create, "Create products", CatalogPermissions.Products.View)
             .Add(CatalogPermissions.Products.Edit, "Edit products", CatalogPermissions.Products.View)
             .Add(CatalogPermissions.Products.Delete, "Delete products", CatalogPermissions.Products.View);

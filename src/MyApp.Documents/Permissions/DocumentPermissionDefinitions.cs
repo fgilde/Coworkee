@@ -7,7 +7,7 @@ internal sealed class DocumentPermissionDefinitions : IPermissionDefinitionContr
 {
     public void Define(PermissionDefinitionContext context) =>
         context.Group(DocumentPermissions.GroupName, "Documents")
-            .Add(DocumentPermissions.Documents.View, "View public and own documents")
+            .Add(DocumentPermissions.Documents.View, "View public and own documents", DocumentPermissions.Types.View)
             .Add(DocumentPermissions.Documents.Create, "Upload documents", DocumentPermissions.Documents.View)
             .Add(DocumentPermissions.Documents.Edit, "Edit own documents", DocumentPermissions.Documents.View)
             .Add(DocumentPermissions.Documents.Delete, "Delete own documents", DocumentPermissions.Documents.View)

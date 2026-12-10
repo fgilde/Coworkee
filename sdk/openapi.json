@@ -3084,6 +3084,16 @@
         "tags": [
           "Identity"
         ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "default": "Personal",
+              "$ref": "#/components/schemas/ApiKeyKind"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -19099,7 +19109,8 @@
           "expiresAt",
           "lastUsedAt",
           "lastUsedIp",
-          "revokedAt"
+          "revokedAt",
+          "kind"
         ],
         "type": "object",
         "properties": {
@@ -19156,8 +19167,42 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ApiKeyKind"
+          },
+          "origins": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedIpRanges": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "publishableKey": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
+      },
+      "ApiKeyKind": {
+        "enum": [
+          "Personal",
+          "Publishable"
+        ],
+        "default": "Personal"
       },
       "AppConfigurationDto": {
         "required": [
@@ -20975,7 +21020,8 @@
           "name",
           "description",
           "expiresAt",
-          "scopes"
+          "scopes",
+          "kind"
         ],
         "type": "object",
         "properties": {
@@ -20994,6 +21040,27 @@
           },
           "scopes": {
             "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ApiKeyKind"
+          },
+          "origins": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedIpRanges": {
+            "type": [
+              "null",
+              "array"
+            ],
             "items": {
               "type": "string"
             }
@@ -25827,7 +25894,8 @@
       "RateLimitPartition": {
         "enum": [
           "Caller",
-          "IpAddress"
+          "IpAddress",
+          "Origin"
         ]
       },
       "RateLimitRouteDto": {

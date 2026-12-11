@@ -19575,6 +19575,8 @@ export interface components {
             /** Format: double */
             scoreThreshold: null | number | string;
             enabled: boolean;
+            /** Format: int32 */
+            difficulty?: null | number | string;
         };
         CaptchaProviderRequest: {
             name: string;
@@ -19585,9 +19587,11 @@ export interface components {
             scoreThreshold?: null | number | string;
             /** @default true */
             enabled: boolean;
+            /** Format: int32 */
+            difficulty?: null | number | string;
         };
         /** @enum {unknown} */
-        CaptchaProviderType: "ReCaptchaV2" | "ReCaptchaV3" | "Turnstile" | "HCaptcha" | "FriendlyCaptcha";
+        CaptchaProviderType: "ReCaptchaV2" | "ReCaptchaV3" | "Turnstile" | "HCaptcha" | "FriendlyCaptcha" | "ProofOfWork";
         CaptchaTestRequest: {
             token: string;
         };

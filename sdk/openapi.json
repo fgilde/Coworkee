@@ -13885,6 +13885,84 @@
         }
       }
     },
+    "/api/v1/admin/environment": {
+      "get": {
+        "tags": [
+          "Environment"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentListingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/environment/{resource}/value": {
+      "post": {
+        "tags": [
+          "Environment"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentValueDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/folders/content": {
       "get": {
         "tags": [
@@ -18195,7 +18273,8 @@
       "AiClientActionDto": {
         "required": [
           "name",
-          "description"
+          "description",
+          "answers"
         ],
         "type": "object",
         "properties": {
@@ -18205,7 +18284,11 @@
           "description": {
             "type": "string"
           },
-          "parameters": {}
+          "parameters": {},
+          "answers": {
+            "type": "boolean",
+            "default": false
+          }
         }
       },
       "AiClientResult": {
@@ -22720,6 +22803,154 @@
           },
           "isDeleted": {
             "type": "boolean"
+          }
+        }
+      },
+      "EnvironmentListingDto": {
+        "required": [
+          "resources",
+          "state",
+          "dashboardUrl",
+          "secondsLeft"
+        ],
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnvironmentResourceDto"
+            }
+          },
+          "state": {
+            "$ref": "#/components/schemas/EnvironmentSourceState"
+          },
+          "dashboardUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "secondsLeft": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "EnvironmentResourceDto": {
+        "required": [
+          "name",
+          "kind",
+          "image",
+          "variables"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EnvironmentResourceKind"
+          },
+          "image": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnvironmentVariableDto"
+            }
+          }
+        }
+      },
+      "EnvironmentResourceKind": {
+        "enum": [
+          "Project",
+          "Container",
+          "Job"
+        ]
+      },
+      "EnvironmentSourceState": {
+        "enum": [
+          "ProcessOnly",
+          "Azure",
+          "AzureOff",
+          "AzureFailed"
+        ]
+      },
+      "EnvironmentValueDto": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "EnvironmentValueRequest": {
+        "required": [
+          "name",
+          "purpose",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EnvironmentResourceKind"
+          }
+        }
+      },
+      "EnvironmentValueSource": {
+        "enum": [
+          "Variable",
+          "Secret",
+          "KeyVault"
+        ]
+      },
+      "EnvironmentVariableDto": {
+        "required": [
+          "name",
+          "value",
+          "secret",
+          "source",
+          "secretRef"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "secret": {
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EnvironmentValueSource"
+          },
+          "secretRef": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -31463,6 +31694,9 @@
     },
     {
       "name": "Tenants"
+    },
+    {
+      "name": "Environment"
     },
     {
       "name": "Files"

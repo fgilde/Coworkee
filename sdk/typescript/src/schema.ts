@@ -15194,6 +15194,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/environment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EnvironmentListingDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/environment/{resource}/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    resource: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["EnvironmentValueRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EnvironmentValueDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/folders/content": {
         parameters: {
             query?: never;
@@ -19307,6 +19401,8 @@ export interface components {
             name: string;
             description: string;
             parameters?: unknown;
+            /** @default false */
+            answers: boolean;
         };
         AiClientResult: {
             callId: string;
@@ -20369,6 +20465,40 @@ export interface components {
             createdBy: null | string;
             createdByName: null | string;
             isDeleted: boolean;
+        };
+        EnvironmentListingDto: {
+            resources: components["schemas"]["EnvironmentResourceDto"][];
+            state: components["schemas"]["EnvironmentSourceState"];
+            dashboardUrl: null | string;
+            /** Format: int32 */
+            secondsLeft: number | string;
+        };
+        EnvironmentResourceDto: {
+            name: string;
+            kind: components["schemas"]["EnvironmentResourceKind"];
+            image: null | string;
+            variables: components["schemas"]["EnvironmentVariableDto"][];
+        };
+        /** @enum {unknown} */
+        EnvironmentResourceKind: "Project" | "Container" | "Job";
+        /** @enum {unknown} */
+        EnvironmentSourceState: "ProcessOnly" | "Azure" | "AzureOff" | "AzureFailed";
+        EnvironmentValueDto: {
+            value: string;
+        };
+        EnvironmentValueRequest: {
+            name: string;
+            purpose: string;
+            kind: components["schemas"]["EnvironmentResourceKind"];
+        };
+        /** @enum {unknown} */
+        EnvironmentValueSource: "Variable" | "Secret" | "KeyVault";
+        EnvironmentVariableDto: {
+            name: string;
+            value: null | string;
+            secret: boolean;
+            source: components["schemas"]["EnvironmentValueSource"];
+            secretRef: null | string;
         };
         ExportScheduleDto: {
             /** Format: uuid */

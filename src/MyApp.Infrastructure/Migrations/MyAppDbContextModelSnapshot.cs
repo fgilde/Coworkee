@@ -166,7 +166,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Fields")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Label")
                         .HasMaxLength(500)
@@ -282,15 +284,21 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("RecipientGroupIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.PrimitiveCollection<List<string>>("RecipientRoles")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.PrimitiveCollection<List<Guid>>("RecipientUserIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Severity")
                         .IsRequired()
@@ -1048,7 +1056,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("AllowedIpRanges")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1086,7 +1096,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Origins")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Prefix")
                         .IsRequired()
@@ -1106,7 +1118,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Scopes")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("SecretHash")
                         .IsRequired()
@@ -2842,7 +2856,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("Groups")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<bool>("GroupsExact")
                         .HasColumnType("boolean");
@@ -2868,7 +2884,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Recipients")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid");
@@ -3027,7 +3045,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("GroupIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Icon")
                         .HasMaxLength(4000)
@@ -3049,7 +3069,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("RoleIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid");
@@ -3272,7 +3294,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("GroupIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Method")
                         .HasMaxLength(10)
@@ -3302,7 +3326,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<Guid>>("RoleIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("Route")
                         .HasMaxLength(400)
@@ -3735,7 +3761,9 @@ namespace MyApp.Infrastructure.Migrations
 
                     b.PrimitiveCollection<List<string>>("Events")
                         .IsRequired()
-                        .HasColumnType("text[]");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasDefaultValueSql("'{}'");
 
                     b.Property<string>("FilterMode")
                         .IsRequired()

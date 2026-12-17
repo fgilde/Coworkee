@@ -3658,6 +3658,400 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/user-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserFieldDefinition"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UserFieldRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserFieldAdminDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserFieldAdminDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UserFieldOrderRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UserFieldRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserFieldAdminDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/{key}/override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/{key}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/{key}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/user-fields/{key}/values": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number | string;
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/clients": {
         parameters: {
             query?: never;
@@ -4005,6 +4399,256 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/sign-in-providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignInProvidersDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SignInProviderRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignInProviderDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/sign-in-providers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SignInProviderRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignInProviderDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/sign-in-providers/{id}/label": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SignInProviderLabelRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignInProviderDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/sign-in-providers/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SignInProviderOrderRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -7578,6 +8222,50 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/themes/sign-in-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SignInTemplateDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -20144,6 +20832,7 @@ export interface components {
             /** @default true */
             isActive: boolean;
             groupIds?: null | string[];
+            properties?: null | components["schemas"]["JsonObject"];
         };
         CustomerDto: {
             name: string;
@@ -20533,6 +21222,8 @@ export interface components {
         };
         /** @enum {unknown} */
         ExtendedAttributeType: "Decimal" | "Text" | "DateTime" | "Json";
+        /** @enum {unknown} */
+        ExternalProviderType: "OpenIdConnect" | "Keycloak" | "Microsoft" | "EntraId" | "Google" | "Apple" | "LinkedIn" | "Auth0" | "GitHub" | "Spotify" | "Discord";
         /**
          * @default Or
          * @enum {unknown}
@@ -20837,6 +21528,7 @@ export interface components {
             video: boolean;
         };
         JsonElement: unknown;
+        JsonObject: Record<string, never>;
         KeycloakThemeStatusDto: {
             configured: boolean;
             themeName: null | string;
@@ -21235,6 +21927,7 @@ export interface components {
              * @default 0
              */
             passkeyCount: number | string;
+            properties?: null | components["schemas"]["JsonObject"];
         };
         PushDeviceDto: {
             /** Format: uuid */
@@ -21732,6 +22425,7 @@ export interface components {
             selectableForRegistration: boolean;
             /** @default false */
             isDefault: boolean;
+            fixedBy?: null | string;
         };
         RoleRefDto: {
             /** Format: uuid */
@@ -22014,6 +22708,75 @@ export interface components {
             /** Format: date-time */
             until?: null | string;
         };
+        /** @enum {string} */
+        SignInBlocks: "None" | "PageBackground" | "BackgroundVideo" | "Panel" | "Surface" | "Animation" | "Dim" | "Tilt" | "LogoSize" | "Logo" | "CardLogo" | "Font" | "Corners" | "FieldStyle" | "Accent" | "LanguageSwitch" | "ProviderButtons";
+        SignInMethodsDto: {
+            password: boolean;
+            schemes: string[];
+            passwordForced: boolean;
+            fixedMode: null | string;
+        };
+        SignInProviderDto: {
+            /** Format: uuid */
+            id: string;
+            scheme: string;
+            type: components["schemas"]["ExternalProviderType"];
+            source: components["schemas"]["SignInProviderSource"];
+            displayName: string;
+            buttonLabel: null | string;
+            defaultButtonLabel: null | string;
+            /** Format: int32 */
+            order: number | string;
+            iconUrl: null | string;
+            authority: null | string;
+            clientId: null | string;
+            hasSecret: boolean;
+            tenantId: null | string;
+            domain: null | string;
+            teamId: null | string;
+            keyId: null | string;
+            scopes: string[];
+            trustEmail: boolean;
+        };
+        SignInProviderLabelRequest: {
+            buttonLabel: null | string;
+        };
+        SignInProviderOrderRequest: {
+            ids: string[];
+        };
+        SignInProviderRequest: {
+            scheme: string;
+            type: components["schemas"]["ExternalProviderType"];
+            displayName: null | string;
+            buttonLabel: null | string;
+            iconUrl: null | string;
+            authority: null | string;
+            clientId: null | string;
+            clientSecret: null | string;
+            tenantId: null | string;
+            domain: null | string;
+            teamId: null | string;
+            keyId: null | string;
+            privateKey: null | string;
+            scopes: null | string[];
+            trustEmail: boolean;
+        };
+        SignInProvidersDto: {
+            providers: components["schemas"]["SignInProviderDto"][];
+            types: components["schemas"]["ExternalProviderType"][];
+            authUrl: null | string;
+            methods: components["schemas"]["SignInMethodsDto"];
+        };
+        /** @enum {unknown} */
+        SignInProviderSource: "Code" | "Ui";
+        SignInTemplateDto: {
+            name: string;
+            displayName: string;
+            description: null | string;
+            thumbnailUrl: null | string;
+            baseLayout: string;
+            supports: components["schemas"]["SignInBlocks"][];
+        };
         SocialFeaturesDto: {
             comments: boolean;
             tags: boolean;
@@ -22205,6 +22968,7 @@ export interface components {
             lastName: null | string;
             phoneNumber: null | string;
             address?: null | components["schemas"]["PostalAddress"];
+            properties?: null | components["schemas"]["JsonObject"];
         };
         UpdateUserRequest: {
             firstName: null | string;
@@ -22215,6 +22979,7 @@ export interface components {
             phoneNumber?: null | string;
             address?: null | components["schemas"]["PostalAddress"];
             emailConfirmed?: null | boolean;
+            properties?: null | components["schemas"]["JsonObject"];
         };
         UserCardDto: {
             /** Format: uuid */
@@ -22253,6 +23018,7 @@ export interface components {
              * @default 0
              */
             passkeyCount: number | string;
+            properties?: null | components["schemas"]["JsonObject"];
         };
         UserDto: {
             /** Format: uuid */
@@ -22263,7 +23029,88 @@ export interface components {
             lastName: null | string;
             isActive: boolean;
             roles: components["schemas"]["RoleRefDto"][];
+            properties?: null | components["schemas"]["JsonObject"];
         };
+        UserFieldAdminDto: {
+            field: components["schemas"]["UserFieldDefinition"];
+            default: null | components["schemas"]["UserFieldDefinition"];
+            overridden: string[];
+            archived: boolean;
+        };
+        UserFieldChoice: {
+            value: string;
+            label: string;
+        };
+        UserFieldDefinition: {
+            key: string;
+            label: string;
+            type: components["schemas"]["UserFieldType"];
+            description?: null | string;
+            /** Format: int32 */
+            order: number | string;
+            required: boolean;
+            /** Format: int32 */
+            maxLength?: null | number | string;
+            /** Format: double */
+            min?: null | number | string;
+            /** Format: double */
+            max?: null | number | string;
+            choices: components["schemas"]["UserFieldChoice"][];
+            registration: components["schemas"]["UserFieldRegistration"];
+            step: components["schemas"]["UserFieldStep"];
+            profile: components["schemas"]["UserFieldProfile"];
+            adminColumn: boolean;
+            claim?: null | string;
+            link?: null | string;
+            /** Format: int32 */
+            version: number | string;
+            askExistingUsers: boolean;
+            source: components["schemas"]["UserFieldSource"];
+            requiredMessage?: null | string;
+            isText: boolean;
+        };
+        UserFieldOrderRequest: {
+            keys: string[];
+        };
+        /** @enum {unknown} */
+        UserFieldProfile: "Editable" | "ReadOnly" | "Hidden";
+        /** @enum {unknown} */
+        UserFieldRegistration: "Hidden" | "Optional" | "Required";
+        UserFieldRequest: {
+            key: string;
+            label: string;
+            type: components["schemas"]["UserFieldType"];
+            description: null | string;
+            /** Format: int32 */
+            order: null | number | string;
+            required: boolean;
+            /** Format: int32 */
+            maxLength: null | number | string;
+            /** Format: double */
+            min: null | number | string;
+            /** Format: double */
+            max: null | number | string;
+            choices: null | components["schemas"]["UserFieldChoice"][];
+            registration: components["schemas"]["UserFieldRegistration"];
+            step: components["schemas"]["UserFieldStep"];
+            profile: components["schemas"]["UserFieldProfile"];
+            adminColumn: boolean;
+            claim: null | string;
+            link: null | string;
+            /**
+             * Format: int32
+             * @default 1
+             */
+            version: number | string;
+            /** @default true */
+            askExistingUsers: boolean;
+        };
+        /** @enum {unknown} */
+        UserFieldSource: "BuiltIn" | "Code" | "Ui";
+        /** @enum {unknown} */
+        UserFieldStep: "Profile" | "Account";
+        /** @enum {unknown} */
+        UserFieldType: "Text" | "MultilineText" | "Number" | "Date" | "Boolean" | "Choice" | "Country" | "Phone" | "Email" | "Url" | "Consent";
         UserLanguageDto: {
             culture: null | string;
         };

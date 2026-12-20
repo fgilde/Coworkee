@@ -26,6 +26,8 @@
     <CoworkeePackage Include="Coworkee.Webhooks" />
     <CoworkeePackage Include="Coworkee.Alerts" />
     <CoworkeePackage Include="Coworkee.Retention" />
+    <CoworkeePackage Include="Coworkee.DynamicEntities" />
+    <CoworkeePackage Include="Coworkee.ExternalApis" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />

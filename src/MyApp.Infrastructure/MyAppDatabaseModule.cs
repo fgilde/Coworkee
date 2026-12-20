@@ -20,7 +20,7 @@ using MyApp.Sales.Features.Orders;
 namespace MyApp.Infrastructure;
 
 [DependsOn(typeof(MyAppInfrastructureModule), typeof(CoworkeeAuthStoreModule), typeof(CoworkeeMailingModule), typeof(CoworkeeAuditingModule), typeof(CoworkeeThemingModule),
-    typeof(CoworkeeNotificationsModule), typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule), typeof(Coworkee.Backup.CoworkeeBackupModule), typeof(Coworkee.Chat.CoworkeeChatModule), typeof(Coworkee.Reporting.CoworkeeReportingModule), typeof(Coworkee.Ai.CoworkeeAiModule), typeof(Coworkee.Features.CoworkeeFeaturesModule), typeof(Coworkee.Files.CoworkeeFilesModule), typeof(Coworkee.Social.CoworkeeSocialModule), typeof(Coworkee.Workflows.CoworkeeWorkflowsModule), typeof(Coworkee.Webhooks.CoworkeeWebhooksModule), typeof(Coworkee.Alerts.CoworkeeAlertsModule), typeof(Coworkee.Retention.CoworkeeRetentionModule), typeof(MyApp.Catalog.MyAppCatalogModule),
+    typeof(CoworkeeNotificationsModule), typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule), typeof(Coworkee.Backup.CoworkeeBackupModule), typeof(Coworkee.Chat.CoworkeeChatModule), typeof(Coworkee.Reporting.CoworkeeReportingModule), typeof(Coworkee.Ai.CoworkeeAiModule), typeof(Coworkee.Features.CoworkeeFeaturesModule), typeof(Coworkee.Files.CoworkeeFilesModule), typeof(Coworkee.Social.CoworkeeSocialModule), typeof(Coworkee.Workflows.CoworkeeWorkflowsModule), typeof(Coworkee.Webhooks.CoworkeeWebhooksModule), typeof(Coworkee.Alerts.CoworkeeAlertsModule), typeof(Coworkee.Retention.CoworkeeRetentionModule), typeof(Coworkee.DynamicEntities.CoworkeeDynamicEntitiesModule), typeof(Coworkee.ExternalApis.CoworkeeExternalApisModule), typeof(MyApp.Catalog.MyAppCatalogModule),
     typeof(MyApp.Documents.MyAppDocumentsModule), typeof(MyApp.Sales.MyAppSalesModule))]
 public sealed class MyAppDatabaseModule : CoworkeeModule
 {
@@ -32,6 +32,8 @@ public sealed class MyAppDatabaseModule : CoworkeeModule
         // rules may watch every entity of the app's modules; administrators add them under Monitoring > Alerts
         context.Services.AddCoworkeeAlerts(alerts => alerts.AddAllEntities());
         AddHistory(context.Services);
+        // customers and their moves, declared in code; the migrations publish them (here, so that both the api and the migrations know them)
+        context.Services.AddDemoSchemas();
     }
 
     // the history of products, brands and orders, restored through their update commands

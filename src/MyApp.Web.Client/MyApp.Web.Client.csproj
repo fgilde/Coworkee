@@ -9,6 +9,8 @@
     <CoworkeePackage Include="Coworkee.Client.Blazor.ClientEntities" />
     <CoworkeePackage Include="Coworkee.Client.Blazor.ClientEntities.Sqlite" />
     <CoworkeePackage Include="Coworkee.Client.Blazor.Reporting" />
+    <CoworkeePackage Include="Coworkee.Client.Blazor.DynamicEntities" />
+    <CoworkeePackage Include="Coworkee.Client.Blazor.ExternalApis" />
     <InternalsVisibleTo Include="MyApp.Web.Client.Tests" />
     <ProjectReference Include="..\MyApp.Contracts\MyApp.Contracts.csproj" />
   </ItemGroup>

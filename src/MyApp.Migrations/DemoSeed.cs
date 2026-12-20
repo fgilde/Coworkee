@@ -1,5 +1,6 @@
 using Coworkee.Application.Setup;
 using Coworkee.Contracts.Chat;
+using Coworkee.Contracts.DynamicEntities;
 using Coworkee.Contracts.Reporting;
 using Coworkee.Contracts.Social;
 using Coworkee.Contracts.Workflows;
@@ -61,5 +62,7 @@ public static class DemoSeed
         ReportPermissions.View,
         WorkflowPermissions.View, WorkflowPermissions.Transition,
         DocumentPermissions.Documents.View, DocumentPermissions.Documents.Create, DocumentPermissions.Documents.Edit, DocumentPermissions.Documents.Delete,
+        // the demo customers and, through them, their moves (the administrator has every permission, the schemas' own included)
+        DynamicEntitiesPermissions.View("MovingCustomer"),
     ];
 }

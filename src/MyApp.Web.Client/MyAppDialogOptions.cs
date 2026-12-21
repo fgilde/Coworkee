@@ -18,4 +18,6 @@ namespace MyApp.Web.Client;
 /// </summary>
 internal sealed class MyAppDialogOptions : DialogOptionsContributor
 {
+    // administrators change every part under Administration, User interface, Dialog options
+    public override bool AdminEditable => true;
 }

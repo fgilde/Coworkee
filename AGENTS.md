@@ -17,6 +17,8 @@ Rules for coding agents in this app, the Coworkee reference app (see `README.md`
 | `src/MyApp.AirWorks` | AirWorks web desktop (TypeScript in `ClientApp`, `@coworkee/client` and `@coworkee/airworks` from npm) |
 | `src/MyApp.ElsaStudio` | Elsa Studio, the workflow designer |
 | `src/MyApp.Client` | typed .NET client of the API |
+| `src/MyApp.Widgets.Components` | web components for other sites: widgets derive from `CoworkeeWidget`, registered in `WidgetCatalog.Register` (the widgets app and the api both use it); no MudBlazor.Extensions |
+| `src/MyApp.Widgets` | the widgets app the api serves under `/widgets`; rarely touched |
 | `sdk/` | OpenAPI snapshot (`openapi.json`) and the generated TypeScript client (`typescript`) |
 | `tests/` | API tests against a real database (`MyApp.Api.Tests`), migration tests, app host tests |
 | `tests/MyApp.Web.Client.Tests` | page tests (bUnit) |

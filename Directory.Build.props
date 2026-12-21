@@ -29,5 +29,8 @@
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
+    <!-- the Kiota builder of Coworkee.Developer (SDK downloads): its open advisories concern the Java and PHP generators and Copilot plugin manifests, which the SDK downloads do not use -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-rm89-rhwj-9j92" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-6gw6-rv2g-25mg" />
   </ItemGroup>
 </Project>

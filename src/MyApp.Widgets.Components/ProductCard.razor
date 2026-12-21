@@ -1,0 +1,47 @@
+@* myapp-product: one product of the samples, read through the api with the page's publishable key or the signed-in user *@
+@inherits CoworkeeWidget
+@using MyApp.Contracts.Catalog
+<div @ref="Root" class="cw-root myapp-product">
+    <CwAccessError Status="_status" />
+    @if (_status == HttpStatusCode.NotFound)
+    {
+        <MudText Typo="Typo.body2">@L["Nothing found."]</MudText>
+    }
+    else if (_product is { } product)
+    {
+        <MudText Typo="Typo.h6">@product.Name</MudText>
+        <MudText Typo="Typo.body2" Class="mud-text-secondary">@product.Brand?.Name</MudText>
+        <MudText Typo="Typo.subtitle1">@product.Rate.ToString("N2", Culture)</MudText>
+    }
+</div>
+
+@code {
+    private Guid? _id;
+    private ProductDto? _product;
+    private HttpStatusCode? _status;
+
+    /// <summary>The product to show (attribute <c>product-id</c>); a row of the set Products selected in a data table of the same group replaces it.</summary>
+    [Parameter] public Guid? ProductId { get; set; }
+
+    protected override void OnInitialized() =>
+        On<RowSelected>(e => e.Set == "Products" && Guid.TryParse(e.Id, out var id) ? LoadAsync(id) : Task.CompletedTask);
+
+    protected override Task OnParametersSetAsync() => ProductId is { } id && id != _id ? LoadAsync(id) : Task.CompletedTask;
+
+    // signed in, out or as someone else: read again as the new user
+    protected override Task OnSessionChangedAsync() => _id is { } id ? LoadAsync(id) : Task.CompletedTask;
+
+    private async Task LoadAsync(Guid id)
+    {
+        _id = id;
+        if (IsAnonymous)
+        {
+            (_status, _product) = (HttpStatusCode.Unauthorized, null);
+            return;
+        }
+
+        using var response = await Api.GetAsync($"api/v1/products/{id}");
+        _status = response.IsSuccessStatusCode ? null : response.StatusCode;
+        _product = response.IsSuccessStatusCode ? await response.Content.ReadFromJsonAsync(WidgetJson.Default.ProductDto) : null;
+    }
+}

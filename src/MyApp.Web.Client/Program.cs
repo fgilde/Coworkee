@@ -4,11 +4,14 @@ using Coworkee.Client.Blazor.ClientEntities.Sqlite;
 using Coworkee.Client.Blazor.Components.Users;
 using Coworkee.Client.Blazor.Navigation;
 using Coworkee.Client.Blazor.Pages;
+using Coworkee.Client.Blazor.Cms;
+using Coworkee.Client.Blazor.Cms.Widgets;
 using Coworkee.Client.Blazor.DynamicEntities;
 using Coworkee.Client.Blazor.ExternalApis;
 using Coworkee.Client.Blazor.Reporting;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MyApp.Web.Client.Api;
+using MyApp.Widgets.Components;
 using MyApp.Contracts.Documents;
 using MyApp.Contracts.Settings;
 using MudBlazor.Extensions.Components;
@@ -39,6 +42,9 @@ builder.Services.AddCoworkeeClientEntities();
 // columns would otherwise stay in memory: local in 9 instead of 34 s after the first visit, facets about 370 instead of 40 ms
 builder.Services.AddCoworkeeClientEntitiesSqlite(o => o.AllRowTypes = true);
 builder.Services.AddCoworkeeReporting(baseAddress, reports => reports.DrillDown("SalesOrders", "sales/orders").DrillDown("Products", "catalog/products").DrillDown("Brands", "catalog/brands"));
+builder.Services.AddCoworkeeCms(baseAddress);
+// the web components of WidgetCatalog on the HTML pages of the CMS, rendered in the app with its sign-in
+builder.Services.AddCoworkeeCmsWidgets(baseAddress, WidgetCatalog.Register);
 builder.Services.AddCoworkeeDynamicEntities(baseAddress);
 builder.Services.AddCoworkeeExternalApis(baseAddress);
 builder.Services.AddHttpClient<ICatalogApi, CatalogApi>(client => client.BaseAddress = baseAddress);

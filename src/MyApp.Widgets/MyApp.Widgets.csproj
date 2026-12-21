@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <!-- the widgets app: hosts the widgets of MyApp.Widgets.Components for the loader /widgets/cw.js; the api serves its files under /widgets.
+       The build writes wwwroot/css/widgets.css (MudBlazor and the widget styles scoped under .cw-root). -->
+  <PropertyGroup>
+    <CoworkeeWidgetsApp>true</CoworkeeWidgetsApp>
+    <StaticWebAssetBasePath>widgets</StaticWebAssetBasePath>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="MudBlazor" GeneratePathProperty="true" />
+    <ProjectReference Include="..\MyApp.Widgets.Components\MyApp.Widgets.Components.csproj" />
+  </ItemGroup>
+</Project>

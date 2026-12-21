@@ -53,6 +53,8 @@ dotnet ef migrations add <Name> --project src/MyApp.Infrastructure --startup-pro
 | `MyApp.Api` | API host: Coworkee modules plus the app's modules |
 | `MyApp.Web` / `MyApp.Web.Client` | BFF host and Blazor WASM client |
 | `MyApp.AirWorks` | BFF host and AirWorks web desktop (TypeScript in `ClientApp`, `@coworkee/client` and `@coworkee/airworks` from npm) |
+| `MyApp.Widgets` | The widgets app: web components for other sites, served by the api under `/widgets` (loader `/widgets/cw.js`) |
+| `MyApp.Widgets.Components` | The app's widgets (`WidgetCatalog`), also known to the api for the manifest |
 | `MyApp.ElsaStudio` | Elsa Studio host (`Coworkee.Workflows.Elsa.Studio`), linked as *Workflow designer* |
 | `MyApp.Infrastructure` | DbContext, migrations, module composition |
 | `MyApp.Migrations` | Applies migrations before the hosts start |

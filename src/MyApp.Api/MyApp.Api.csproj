@@ -5,5 +5,11 @@
     <CoworkeePackage Include="Coworkee.AspNetCore" />
     <CoworkeePackage Include="Coworkee.ResponseFilters" />
     <CoworkeePackage Include="Coworkee.Workflows.Elsa" />
+    <CoworkeePackage Include="Coworkee.Developer" />
+    <!-- the web components: the server module, the files of the widgets app (static web assets) and the app's widgets for the manifest -->
+    <CoworkeePackage Include="Coworkee.Widgets.Server" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+    <ProjectReference Include="..\MyApp.Widgets\MyApp.Widgets.csproj" />
+    <ProjectReference Include="..\MyApp.Widgets.Components\MyApp.Widgets.Components.csproj" />
   </ItemGroup>
 </Project>

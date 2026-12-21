@@ -47,6 +47,9 @@
     <PackageVersion Include="Coworkee.ExternalApis" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.Alerts" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.Retention" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Extraction" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Cms" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Pdf" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.Workflows.Elsa" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.Workflows.Elsa.Studio" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.CodeGen" Version="$(CoworkeeVersion)" />
@@ -80,5 +83,10 @@
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Coworkee.Client.Blazor.DynamicEntities" Version="$(CoworkeeVersion)" />
     <PackageVersion Include="Coworkee.Client.Blazor.ExternalApis" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Client.Blazor.Cms" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Developer" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Widgets" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="Coworkee.Widgets.Server" Version="$(CoworkeeVersion)" />
+    <PackageVersion Include="MudBlazor" Version="9.15.0" />
   </ItemGroup>
 </Project>

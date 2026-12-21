@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!-- the app's widgets: the widgets app, the api (manifest) and the web app reference them. No MudBlazor.Extensions here: widgets run on other sites and stay small -->
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <CoworkeePackage Include="Coworkee.Widgets" />
+    <ProjectReference Include="..\MyApp.Contracts\MyApp.Contracts.csproj" />
+  </ItemGroup>
+</Project>

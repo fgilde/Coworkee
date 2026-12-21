@@ -11,7 +11,8 @@
     <CoworkeePackage Include="Coworkee.Social" />
     <CoworkeePackage Include="Coworkee.Workflows" />
     <CoworkeePackage Include="Coworkee.Webhooks" />
-    <CoworkeePackage Include="Coworkee.CodeGen" />
+    <!-- build time only: the generator must not reach the projects that reference this module (it would run there again on any additional file) -->
+    <CoworkeePackage Include="Coworkee.CodeGen" PrivateAssets="all" />
     <PackageReference Include="Riok.Mapperly" PrivateAssets="all" ExcludeAssets="runtime" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>

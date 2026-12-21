@@ -9,7 +9,8 @@
     <CoworkeePackage Include="Coworkee.OData" />
     <CoworkeePackage Include="Coworkee.ExtendedAttributes" />
     <CoworkeePackage Include="Coworkee.Files" />
-    <CoworkeePackage Include="Coworkee.CodeGen" />
+    <!-- build time only: the generator must not reach the projects that reference this module (it would run there again on any additional file) -->
+    <CoworkeePackage Include="Coworkee.CodeGen" PrivateAssets="all" />
     <PackageReference Include="Riok.Mapperly" PrivateAssets="all" ExcludeAssets="runtime" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>

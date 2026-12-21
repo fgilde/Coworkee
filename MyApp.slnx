@@ -16,6 +16,8 @@
     <Project Path="src/MyApp.ServiceDefaults/MyApp.ServiceDefaults.csproj" />
     <Project Path="src/MyApp.Web.Client/MyApp.Web.Client.csproj" />
     <Project Path="src/MyApp.Web/MyApp.Web.csproj" />
+    <Project Path="src/MyApp.Widgets/MyApp.Widgets.csproj" />
+    <Project Path="src/MyApp.Widgets.Components/MyApp.Widgets.Components.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MyApp.Api.Tests/MyApp.Api.Tests.csproj" />

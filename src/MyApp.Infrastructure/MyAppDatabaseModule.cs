@@ -19,9 +19,30 @@ using MyApp.Sales.Features.Orders;
 
 namespace MyApp.Infrastructure;
 
-[DependsOn(typeof(MyAppInfrastructureModule), typeof(CoworkeeAuthStoreModule), typeof(CoworkeeMailingModule), typeof(CoworkeeAuditingModule), typeof(CoworkeeThemingModule),
-    typeof(CoworkeeNotificationsModule), typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule), typeof(Coworkee.Backup.CoworkeeBackupModule), typeof(Coworkee.Chat.CoworkeeChatModule), typeof(Coworkee.Reporting.CoworkeeReportingModule), typeof(Coworkee.Ai.CoworkeeAiModule), typeof(Coworkee.Features.CoworkeeFeaturesModule), typeof(Coworkee.Files.CoworkeeFilesModule), typeof(Coworkee.Social.CoworkeeSocialModule), typeof(Coworkee.Workflows.CoworkeeWorkflowsModule), typeof(Coworkee.Webhooks.CoworkeeWebhooksModule), typeof(Coworkee.Alerts.CoworkeeAlertsModule), typeof(Coworkee.Retention.CoworkeeRetentionModule), typeof(Coworkee.DynamicEntities.CoworkeeDynamicEntitiesModule), typeof(Coworkee.ExternalApis.CoworkeeExternalApisModule), typeof(MyApp.Catalog.MyAppCatalogModule),
-    typeof(MyApp.Documents.MyAppDocumentsModule), typeof(MyApp.Sales.MyAppSalesModule))]
+[DependsOn(typeof(MyAppInfrastructureModule), typeof(CoworkeeAuthStoreModule), typeof(CoworkeeMailingModule)
+    , typeof(CoworkeeAuditingModule)
+    , typeof(CoworkeeThemingModule)
+    , typeof(CoworkeeNotificationsModule)
+    , typeof(Coworkee.Account.CoworkeeAccountModule), typeof(CoworkeeLocalizationModule)
+    , typeof(Coworkee.Backup.CoworkeeBackupModule)
+    , typeof(Coworkee.Chat.CoworkeeChatModule)
+    , typeof(Coworkee.Reporting.CoworkeeReportingModule)
+    , typeof(Coworkee.Cms.CoworkeeCmsModule)
+    , typeof(Coworkee.DynamicEntities.CoworkeeDynamicEntitiesModule)
+    , typeof(Coworkee.ExternalApis.CoworkeeExternalApisModule)
+    , typeof(Coworkee.Pdf.CoworkeePdfModule)
+    , typeof(Coworkee.Ai.CoworkeeAiModule)
+    , typeof(Coworkee.Files.CoworkeeFilesModule)
+    , typeof(Coworkee.Features.CoworkeeFeaturesModule)
+    , typeof(Coworkee.Social.CoworkeeSocialModule)
+    , typeof(Coworkee.Workflows.CoworkeeWorkflowsModule)
+    , typeof(Coworkee.Webhooks.CoworkeeWebhooksModule)
+    , typeof(Coworkee.Alerts.CoworkeeAlertsModule)
+    , typeof(Coworkee.Extraction.CoworkeeExtractionModule)
+    , typeof(Coworkee.Retention.CoworkeeRetentionModule)
+    , typeof(Coworkee.ExtendedAttributes.CoworkeeExtendedAttributesModule)
+    , typeof(MyApp.Catalog.MyAppCatalogModule), typeof(MyApp.Documents.MyAppDocumentsModule), typeof(MyApp.Sales.MyAppSalesModule)
+    )]
 public sealed class MyAppDatabaseModule : CoworkeeModule
 {
     public override void ConfigureServices(ModuleServiceContext context)

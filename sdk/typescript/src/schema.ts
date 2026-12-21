@@ -9823,6 +9823,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/data/{entitySet}/formula-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entitySet: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormulaFieldDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/data/sets": {
         parameters: {
             query?: never;
@@ -10818,6 +10864,52 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-filters/exemption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    entitySet: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DataFilterExemptionDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -12130,6 +12222,82 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["TranslateMissingDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/localization/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranslationAvailableDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TranslateTextRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranslatedTextDto"];
                     };
                 };
                 /** @description Bad Request */
@@ -19194,7 +19362,39 @@ export interface paths {
             };
         };
         post?: never;
-        delete?: never;
+        delete: {
+            parameters: {
+                query?: {
+                    confirm?: string;
+                };
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -19472,6 +19672,52 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dynamic-schemas/{key}/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DynamicSchemaDeletionDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -24514,6 +24760,9 @@ export interface components {
             valid: boolean;
             problem: null | string;
         };
+        DataFilterExemptionDto: {
+            exempt: boolean;
+        };
         DataFilterFieldDto: {
             name: string;
             type: components["schemas"]["QueryFieldType"];
@@ -24870,6 +25119,7 @@ export interface components {
         DynamicMappingFieldsDto: {
             source: string[];
             target: components["schemas"]["ImportFieldDto"][];
+            fields?: null | components["schemas"]["FormulaFieldDto"][];
         };
         DynamicMappingPreviewRequest: {
             sourceSet: string;
@@ -25012,6 +25262,16 @@ export interface components {
             groups?: null | components["schemas"]["DynamicGroupDefinition"][];
             properties?: null | components["schemas"]["DynamicPropertyDefinition"][];
         };
+        DynamicSchemaDeletionDto: {
+            key: string;
+            /** Format: int64 */
+            records: number | string;
+            /** Format: int64 */
+            files: number | string;
+            /** Format: int64 */
+            childRecords: number | string;
+            blockers: components["schemas"]["DynamicProblemDto"][];
+        };
         DynamicSchemaDescriptionDto: {
             key: string;
             entitySet: string;
@@ -25125,7 +25385,7 @@ export interface components {
             finishedAt: null | string;
         };
         /** @enum {unknown} */
-        DynamicSchemaJobKind: "Raise" | "Convert" | "RemoveColumns" | "Recompute";
+        DynamicSchemaJobKind: "Raise" | "Convert" | "RemoveColumns" | "Recompute" | "Delete";
         /** @enum {unknown} */
         DynamicSchemaJobStatus: "Queued" | "Running" | "Completed" | "Failed";
         DynamicSchemaPermissionsDto: {
@@ -25452,7 +25712,10 @@ export interface components {
         ExternalApiImportRequest: {
             /** Format: uuid */
             connectionId: string;
-            document: string;
+            document: null | string;
+            url?: null | string;
+            /** @default false */
+            withAuth: boolean;
         };
         ExternalApiImportResultDto: {
             /** Format: int32 */
@@ -25647,6 +25910,16 @@ export interface components {
             following: boolean;
             canFollow: boolean;
         };
+        FormulaFieldDto: {
+            path: string;
+            type: string;
+            kind: components["schemas"]["FormulaFieldKind"];
+        };
+        /**
+         * @default Value
+         * @enum {unknown}
+         */
+        FormulaFieldKind: "Value" | "Reference" | "Collection";
         GenerateReportRequest: {
             prompt: string;
             current?: null | components["schemas"]["ReportDefinition"];
@@ -27402,10 +27675,23 @@ export interface components {
         TransitionRequest: {
             comment?: null | string;
         };
+        TranslatedTextDto: {
+            texts: {
+                [key: string]: string;
+            };
+        };
         TranslateMissingDto: {
             /** Format: int32 */
             translated: number | string;
             translatorAvailable: boolean;
+        };
+        TranslateTextRequest: {
+            text: string;
+            from: string;
+            to: string[];
+        };
+        TranslationAvailableDto: {
+            available: boolean;
         };
         TranslationRowDto: {
             key: string;

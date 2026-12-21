@@ -9011,6 +9011,48 @@
         }
       }
     },
+    "/api/v1/data/{entitySet}/formula-fields": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "entitySet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FormulaFieldDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/data/sets": {
       "get": {
         "tags": [
@@ -9861,6 +9903,45 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-filters/exemption": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "entitySet",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataFilterExemptionDto"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request",
@@ -11063,6 +11144,72 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TranslateMissingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/localization/translate": {
+      "get": {
+        "tags": [
+          "Localization"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationAvailableDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Localization"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslateTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslatedTextDto"
                 }
               }
             }
@@ -17794,6 +17941,51 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Dynamic entities"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confirm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/dynamic-schemas/{key}/draft": {
@@ -18097,6 +18289,45 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DynamicSchemaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dynamic-schemas/{key}/deletion": {
+      "get": {
+        "tags": [
+          "Dynamic entities"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynamicSchemaDeletionDto"
                 }
               }
             }
@@ -26304,6 +26535,17 @@
           }
         }
       },
+      "DataFilterExemptionDto": {
+        "required": [
+          "exempt"
+        ],
+        "type": "object",
+        "properties": {
+          "exempt": {
+            "type": "boolean"
+          }
+        }
+      },
       "DataFilterFieldDto": {
         "required": [
           "name",
@@ -27753,6 +27995,15 @@
             "items": {
               "$ref": "#/components/schemas/ImportFieldDto"
             }
+          },
+          "fields": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/FormulaFieldDto"
+            }
           }
         }
       },
@@ -28393,6 +28644,51 @@
           }
         }
       },
+      "DynamicSchemaDeletionDto": {
+        "required": [
+          "key",
+          "records",
+          "files",
+          "childRecords",
+          "blockers"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "records": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "files": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "childRecords": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicProblemDto"
+            }
+          }
+        }
+      },
       "DynamicSchemaDescriptionDto": {
         "required": [
           "key",
@@ -28895,7 +29191,8 @@
           "Raise",
           "Convert",
           "RemoveColumns",
-          "Recompute"
+          "Recompute",
+          "Delete"
         ]
       },
       "DynamicSchemaJobStatus": {
@@ -30224,7 +30521,8 @@
       "ExternalApiImportRequest": {
         "required": [
           "connectionId",
-          "document"
+          "document",
+          "withAuth"
         ],
         "type": "object",
         "properties": {
@@ -30233,7 +30531,20 @@
             "format": "uuid"
           },
           "document": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "withAuth": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -31049,6 +31360,33 @@
             "type": "boolean"
           }
         }
+      },
+      "FormulaFieldDto": {
+        "required": [
+          "path",
+          "type",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FormulaFieldKind"
+          }
+        }
+      },
+      "FormulaFieldKind": {
+        "enum": [
+          "Value",
+          "Reference",
+          "Collection"
+        ],
+        "default": "Value"
       },
       "GenerateReportRequest": {
         "required": [
@@ -38661,6 +38999,20 @@
           }
         }
       },
+      "TranslatedTextDto": {
+        "required": [
+          "texts"
+        ],
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "TranslateMissingDto": {
         "required": [
           "translated",
@@ -38677,6 +39029,39 @@
             "format": "int32"
           },
           "translatorAvailable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TranslateTextRequest": {
+        "required": [
+          "text",
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TranslationAvailableDto": {
+        "required": [
+          "available"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
             "type": "boolean"
           }
         }
